@@ -1,6 +1,6 @@
 # RORIAN Dr. Seuss Library
 
-Restored from the latest local RORIAN reference design. Includes 12 books, 15 supplied video links, preserved playback sequences, local reading progress, title search and filters, and the Nobuyoung purchase link. No prices displayed.
+Restored from the latest local RORIAN reference design. Includes 12 books, 15 supplied video links, preserved playback sequences, local reading progress, title search and filters, without a purchase button. No prices displayed.
 
 ## PWA
 Serve this folder over HTTPS. Relative paths support a GitHub Pages project subdirectory. The service worker caches the bookshelf and covers; YouTube videos require internet. Reading progress is stored only in the current browser. iOS: Safari > Share > Add to Home Screen.
