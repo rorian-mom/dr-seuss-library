@@ -56,3 +56,5 @@ dialog>.close{position:sticky;top:-26px;right:auto;z-index:10;display:block;marg
 button,a,input{touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #297bb0;outline-offset:3px}.segment-button,#segment-status{font-size:14px}
 
 body[data-design=a] header{display:flex;justify-content:space-between;padding:16px;gap:12px}body[data-design=a] .library-toolbar{display:flex;flex-wrap:wrap;gap:12px}body[data-design=a] .search{display:flex}body[data-design=a] .reading-summary{display:block}body[data-design=a] .notice p{font-size:14px}body[data-design=a] .book-name,body[data-design=a] .video-action,body[data-design=a] .read-btn{font-size:14px}body[data-design=a] .card-bottom{grid-template-rows:44px 44px 44px}body[data-design=a] .video-action,body[data-design=a] .read-btn{min-height:44px;height:44px}@media(max-width:500px){body[data-design=a] #shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.header-context{display:none}.filters{flex-wrap:wrap}}
+
+body[data-design=a] header{justify-content:center}body[data-design=a] header .header-context{display:none}
