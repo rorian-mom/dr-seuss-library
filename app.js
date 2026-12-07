@@ -16,7 +16,7 @@ const $=id=>document.getElementById(id);let read=new Set(),selected;
 try{const value=JSON.parse(localStorage.getItem('rorian-seuss-read')||'[]');if(Array.isArray(value))read=new Set(value.filter(x=>books.some(b=>b.id===x)))}catch{}
 function cover(b){return `<div class="cover-frame"><svg viewBox="${b.x||47} ${b.y} ${b.w||220} 302" role="img" aria-label="${b.title.replaceAll('&','&amp;')} 표지"><image href="covers.jpg" width="848" height="11748"/></svg></div>`}
 let filter='all',query='';
-function render(){const filtered=books.filter(b=>(filter==='all'||filter==='video'&&(b.video||b.animation)||filter==='read'&&read.has(b.id))&&b.title.toLowerCase().includes(query));
+function render(){requestAnimationFrame(alignBookTitles);const filtered=books.filter(b=>(filter==='all'||filter==='video'&&(b.video||b.animation)||filter==='read'&&read.has(b.id))&&b.title.toLowerCase().includes(query));
 $('shelf').innerHTML=filtered.map(b=>`<article class="card"><button class="open-book" data-open="${b.id}" aria-label="${b.title} 열기"><div class="cover-stage">${cover(b)}</div><strong class="book-name">${b.title}</strong></button><div class="card-bottom">${b.video?`<button class="video-action" data-play="${b.id}" data-kind="video">🎧 음원 듣기</button>`:b.animation?`<button class="video-action animation-action" data-play="${b.id}" data-kind="animation">▶ 애니메이션 보기</button>`:`<span class="video-action empty" aria-disabled="true">영상 준비 중</span>`}${b.video&&b.animation?`<button class="video-action animation-action" data-play="${b.id}" data-kind="animation">▶ 애니메이션 보기</button>`:'<span class="action-spacer" aria-hidden="true"></span>'}<button class="read-btn" data-read="${b.id}" aria-pressed="${read.has(b.id)}">${read.has(b.id)?'✓ 읽었어요':'○ 읽었어요'}</button></div></article>`).join('');
 $('empty-results').hidden=filtered.length>0;$('read-count').innerHTML=`${read.size} <span>/ 12</span>`;$('bar').style.width=(read.size/12*100)+'%';document.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>openBook(books.find(b=>b.id===el.dataset.open)));document.querySelectorAll('[data-play]').forEach(el=>el.onclick=()=>openBook(books.find(b=>b.id===el.dataset.play),el.dataset.kind));document.querySelectorAll('[data-read]').forEach(el=>el.onclick=()=>toggleRead(el.dataset.read));}
 function toggleRead(id){read.has(id)?read.delete(id):read.add(id);try{localStorage.setItem('rorian-seuss-read',JSON.stringify([...read]))}catch{}render();if(selected)$('mark-read').textContent=read.has(selected.id)?'✓ 읽었어요':'○ 읽었어요'}
@@ -59,3 +59,15 @@ function chooseFilter(value){filter=value;document.querySelectorAll('[data-filte
 document.querySelectorAll('[data-filter]').forEach(el=>el.onclick=()=>chooseFilter(el.dataset.filter));document.querySelectorAll('[data-filter-shortcut]').forEach(el=>el.onclick=()=>chooseFilter(el.dataset.filterShortcut));$('search').oninput=e=>{query=e.target.value.trim().toLowerCase();render();};chooseDesign('a');
 
 if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+
+// Match title heights within each visible shelf row, including after filtering.
+function alignBookTitles(){
+ const cards=[...document.querySelectorAll('#shelf .card')];
+ cards.forEach(card=>card.querySelector('.book-name').style.minHeight='0');
+ const rows=new Map();
+ cards.forEach(card=>{const top=Math.round(card.getBoundingClientRect().top);if(!rows.has(top))rows.set(top,[]);rows.get(top).push(card.querySelector('.book-name'))});
+ rows.forEach(titles=>{const height=Math.max(...titles.map(title=>title.getBoundingClientRect().height));const extra=titles.some(title=>title.closest('.card').querySelectorAll('.video-action').length>1)?'40px':'0px';titles.forEach(title=>{title.style.minHeight=height+'px';title.closest('.card').style.setProperty('--extra-action-height',extra)})});
+}
+let titleAlignmentFrame;
+window.addEventListener('resize',()=>{cancelAnimationFrame(titleAlignmentFrame);titleAlignmentFrame=requestAnimationFrame(alignBookTitles)});
+document.fonts.ready.then(alignBookTitles);
