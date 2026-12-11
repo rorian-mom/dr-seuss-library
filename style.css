@@ -92,3 +92,5 @@ body[data-design=a] .read-btn{grid-row:3}
 body[data-design=a] .action-spacer{display:none}
 
 body[data-design=a] .card-bottom>.video-action:first-child{grid-row:1}
+
+.video-group .editing-note{color:#555d54;font-weight:500;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
