@@ -95,4 +95,3 @@ body[data-design=a] .card-bottom>.video-action:first-child{grid-row:1}
 
 .video-group .editing-note{color:#555d54;font-weight:500;line-height:1.65;word-break:keep-all;overflow-wrap:break-word}
 
-body[data-design=a] .audio-note{grid-row:2;align-self:start;text-align:center;font-size:12px;line-height:1.5;color:#727982;word-break:keep-all}
