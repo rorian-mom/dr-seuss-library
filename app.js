@@ -31,7 +31,7 @@ const segmentSets={
   apples:{video:'8mKE7xOxaoA',parts:[[12,46],[51,131],[149,158],[174,190]]},
   thinks:{video:'SbsqRgTMpqg',parts:[[12,16.5],[29,72],[115,152],[206,231],[262,288]]},
   abc:{video:'Cc7-f_pzsu0',groupedIndexes:[1],parts:[[12,82],[87.9,91.8],[99,133],[133,547]]},
-  brown:{video:'9nRu9epBh2g',groupedIndexes:[6],parts:[[12,64],[72,109],[187,200],[272,293],[151,171],[294,351],[355,361]]},
+  brown:{video:'9nRu9epBh2g',groupedIndexes:[6],parts:[[12,64],[70,109],[187,200],[272,293],[151,171],[294,351],[355,361]]},
   wocket:{video:'9_RYvEFrG6M',parts:[[733,882]]}
 };
 let segmentPlayer=null,segmentIndex=0,segmentReady=false,segmentSession=0,segmentStartedCurrent=false,segmentBook=null,segmentProgressTimer=null;
