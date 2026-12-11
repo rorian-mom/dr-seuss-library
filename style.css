@@ -97,3 +97,5 @@ body[data-design=a] .card-bottom>.video-action:first-child{grid-row:1}
 
 
 .video-group .original-video-note{font-size:13px;line-height:1.6;color:#67706a;margin-inline-start:6px;word-break:keep-all;overflow-wrap:break-word}
+
+footer .copyright-notice{max-width:640px;margin:10px auto 0;padding:0 12px;font-size:12px;line-height:1.7;letter-spacing:0;color:#707780;word-break:keep-all;overflow-wrap:break-word}
