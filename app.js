@@ -25,7 +25,7 @@ const readingNote='영상은 화질이 좋지 않으니 책을 펴고 음원으�
 // Keep each book's parts in the reading order supplied by Rorian, even when time moves backward.
 const segmentSets={
   foot:{video:'_T0WVsukhXM',parts:[[11,36],[44,66],[79,86],[86,150]]},
-  eye:{video:'I7XwgxTmUwM',parts:[[0,26],[29,170]],initialRange:true},
+  eye:{video:'I7XwgxTmUwM',parts:[[0,25],[30,170]],initialRange:true},
   tooth:{video:'k2FAvHkt82g',parts:[[12,16],[49,86.3],[96,106],[132,147.5],[164,188],[199,249],[267,287]]},
   hop:{video:'J10zlDrEV0c',parts:[[12,47],[200,232],[90,116],[139,199],[233,279],[338,368],[524,549]]},
   shape:{video:'ZniX0Rk3Nis',parts:[[12,16],[25,121],[182,251]]},
