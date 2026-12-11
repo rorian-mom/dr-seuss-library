@@ -24,7 +24,7 @@ function videoGroup(id,title,description){return `<section class="video-group"><
 const readingNote='영상은 화질이 좋지 않으니 책을 펴고 음원으로 들려주세요. 영상 속 음원은 간혹 책과 다른 표현들이 섞여 있습니다.';
 // Keep each book's parts in the reading order supplied by Rorian, even when time moves backward.
 const segmentSets={
-  foot:{video:'_T0WVsukhXM',parts:[[11,36],[44,66],[79,86],[86,152]]},
+  foot:{video:'_T0WVsukhXM',parts:[[11,36],[44,66],[79,86],[86,150]]},
   tooth:{video:'k2FAvHkt82g',parts:[[12,16],[49,86.3],[96,106],[132,147.5],[164,188],[199,249],[267,287]]},
   hop:{video:'J10zlDrEV0c',parts:[[12,47],[200,232],[90,116],[139,199],[233,279],[338,368],[524,549]]},
   shape:{video:'ZniX0Rk3Nis',parts:[[12,16],[25,121],[182,251]]},
